@@ -7,7 +7,6 @@ function App() {
   const [tasks, setTasks] = useState([])
   const [filter, setFilter] = useState("all")
 
-  // Charger depuis localStorage
   useEffect(() => {
     const savedTasks = JSON.parse(localStorage.getItem("tasks"))
     if (savedTasks) {
@@ -15,12 +14,10 @@ function App() {
     }
   }, [])
 
-  // Sauvegarder dans localStorage
   useEffect(() => {
     localStorage.setItem("tasks", JSON.stringify(tasks))
   }, [tasks])
 
-  // Ajouter une tâche
   const addTask = (text) => {
     const newTask = {
       id: Date.now(),
@@ -30,12 +27,10 @@ function App() {
     setTasks([...tasks, newTask])
   }
 
-  // Supprimer une tâche
   const deleteTask = (id) => {
     setTasks(tasks.filter(task => task.id !== id))
   }
 
-  // Marquer comme terminée
   const toggleTask = (id) => {
     setTasks(
       tasks.map(task =>
@@ -44,7 +39,6 @@ function App() {
     )
   }
 
-  // Filtrage
   const filteredTasks = tasks.filter(task => {
     if (filter === "active") return !task.completed
     if (filter === "completed") return task.completed
